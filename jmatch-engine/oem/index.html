@@ -450,7 +450,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--gray-20);}
       </div>
     </div>
 
-    <aside class="hero-card" aria-label="サービス概要">
+    <aside class="hero-card" data-marker-cell aria-label="サービス概要">
       <div class="hc-name">
         <b>Jマッチ・エンジン</b>
         <span>中小企業に特化した顧客支援システム</span>
@@ -577,7 +577,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--gray-20);}
     </div>
 
     <div class="steps fade">
-      <div class="step">
+      <div class="step" data-marker-cell>
         <div class="step-n">01</div>
         <div>
           <div class="step-t">顧客が、御社ブランドのページから登録する</div>
@@ -600,7 +600,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--gray-20);}
             </div>
           </div>
       </div>
-      <div class="step key">
+      <div class="step key" data-marker-cell>
         <div class="step-n">02</div>
         <div>
           <div class="step-t">「欲しいもの・必要なもの」を登録してもらう</div>
@@ -624,7 +624,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--gray-20);}
             </div>
           </div>
       </div>
-      <div class="step">
+      <div class="step" data-marker-cell>
         <div class="step-n">03</div>
         <div>
           <div class="step-t">毎週、使える制度が届く</div>
@@ -648,7 +648,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--gray-20);}
             </div>
           </div>
       </div>
-      <div class="step key">
+      <div class="step key" data-marker-cell>
         <div class="step-n">04</div>
         <div>
           <div class="step-t">該当したとき、御社の商材情報が同時に届く</div>
@@ -671,7 +671,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--gray-20);}
             </div>
           </div>
       </div>
-      <div class="step">
+      <div class="step" data-marker-cell>
         <div class="step-n">05</div>
         <div>
           <div class="step-t">動いた顧客が、御社に見える</div>
@@ -784,7 +784,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--gray-20);}
       </div>
 
       <div class="rev fade">
-        <div class="rev-c main">
+        <div class="rev-c main" data-marker-cell>
           <div class="rev-head">
             <div class="rev-k">01</div>
             <div class="rev-badge">本命</div>
@@ -796,7 +796,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--gray-20);}
 
         <div class="rev-plus">＋</div>
 
-        <div class="rev-c">
+        <div class="rev-c" data-marker-cell>
           <div class="rev-head">
             <div class="rev-k">02</div>
             <div class="rev-badge sub">2番目</div>
@@ -808,7 +808,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--gray-20);}
 
         <div class="rev-plus">＋</div>
 
-        <div class="rev-c">
+        <div class="rev-c" data-marker-cell>
           <div class="rev-head">
             <div class="rev-k">03</div>
             <div class="rev-badge sub">3番目</div>
@@ -824,19 +824,19 @@ footer{padding:56px 0 72px;border-top:1px solid var(--gray-20);}
       <div class="case fade">
         <div class="case-h">たとえば、1,000社の顧客がいるとして。</div>
         <div class="case-g">
-          <div class="case-c">
+          <div class="case-c" data-marker-cell>
             <div class="case-k">これまで</div>
             <p class="case-t">フォローできるのは、<br>ごく一部だけ</p>
             <p class="case-d">残りには連絡する理由もなく、静かに離れていく。</p>
           </div>
           <div class="case-ar">▶</div>
-          <div class="case-c mid">
+          <div class="case-c mid" data-marker-cell>
             <div class="case-k">導入後</div>
             <p class="case-t">1,000社すべてに、<br>毎週届き続ける</p>
             <p class="case-d">営業の手は、一切かかりません。</p>
           </div>
           <div class="case-ar">▶</div>
-          <div class="case-c goal">
+          <div class="case-c goal" data-marker-cell>
             <div class="case-k">1年に3社、受注できれば</div>
             <p class="case-calc">単価100万円 × 3社</p>
             <p class="case-n">300<small>万円</small></p>
@@ -986,7 +986,7 @@ footer{padding:56px 0 72px;border-top:1px solid var(--gray-20);}
         </div>
       </div>
 
-      <div class="price price--quote fade">
+      <div class="price price--quote fade" data-marker-cell>
         <div>
           <div class="price-k">PRICE</div>
           <div class="price-q">個別にお見積もりします</div>
@@ -1201,6 +1201,266 @@ document.querySelectorAll('.fade').forEach(e=>io.observe(e));
     if(e.target.closest('[data-close]')) hide();
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide(); });
+})();
+</script>
+<script data-click-marker>
+/* クリック黄色マーカー v3（全HTML標準・正本 ~/.claude/click-marker.js / 仕様 ~/.claude/lp-click-marker.md）
+   文字をクリックすると表示上の1行に黄色マーカー。再クリックで消える。
+   表（td・th）の中は、文字ではなくそのセルの背景を薄い黄色にする（v3・2026-10-18 本人指示）。
+   v4（2026-11-23 本人指示）：data-marker-cell を付けた小さなセル（数字のカード等）も、セルの背景を薄い黄色にする。
+   暗い背景では文字が黄色に光る（multiply合成）。レイアウトは動かさない。
+   v5（2026-11-29 本人指示「浮き上がるの最高。全部のスキルに」）：カード（data-marker-cell）と表のセルは、
+   マウスを乗せると少し浮き上がる（translate -5px＋影）。押すと上の黄色。マウスのない端末と「動きを減らす」設定では動かさない。
+   止める：<meta name="click-marker" content="off">／要素単位で data-no-marker／浮き上がりだけ止める：<meta name="hover-lift" content="off"> */
+(function () {
+  if (window.__clickMarker) return;
+  window.__clickMarker = 1;
+  var d = document, root = d.documentElement;
+  var off = d.querySelector('meta[name="click-marker"]');
+  if (off && off.getAttribute('content') === 'off') return;
+
+  // v5：浮き上がり。transform ではなく translate を使い、ページ側の transform（おすすめカードの持ち上げ等）を壊さない。
+  // cursor:pointer は付けない（付けると下のクリック処理が「既存のクリック操作」とみなして黄色を付けなくなる）
+  var liftOff = d.querySelector('meta[name="hover-lift"]');
+  if (!(liftOff && liftOff.getAttribute('content') === 'off')) {
+    var ls0 = d.createElement('style');
+    ls0.setAttribute('data-hover-lift', '');
+    ls0.textContent =
+      '@media (hover:hover) and (prefers-reduced-motion:no-preference){' +
+      '[data-marker-cell],tbody td,tbody th{transition:translate .25s ease,box-shadow .25s ease}' +
+      '[data-marker-cell]:not([data-no-marker]):hover,tbody td:not([data-no-marker]):hover,tbody th:not([data-no-marker]):hover' +
+      '{translate:0 -5px;box-shadow:0 10px 24px rgba(0,0,0,.12)}}';
+    (d.head || root).appendChild(ls0);
+  }
+
+  var SKIP = 'a,button,input,textarea,select,option,label,summary,video,audio,iframe,canvas,svg,img,form,dialog,' +
+    '[role=button],[role=link],[role=tab],[role=menuitem],[contenteditable=""],[contenteditable=true],' +
+    '[onclick],[data-no-marker],[data-click-marker-layer]';
+  var layer = null, marks = [], down = null, lastW = innerWidth, raf = 0;
+
+  function ensureLayer() {
+    if (layer) return layer;
+    var st = d.createElement('style');
+    st.textContent =
+      '[data-click-marker-layer]{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;' +
+      'z-index:2147483000;mix-blend-mode:multiply}' +
+      '[data-click-marker-layer]>i{position:absolute;display:block;background:#ffe14a;border-radius:3px;' +
+      'opacity:0;transition:opacity .18s ease-out;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      '[data-click-marker-layer]>i.on{opacity:.85}' +
+      '[data-cm-cell]{background-image:linear-gradient(rgba(255,225,74,.32),rgba(255,225,74,.32))!important;' +
+      '-webkit-print-color-adjust:exact;print-color-adjust:exact}';
+    (d.head || root).appendChild(st);
+    layer = d.createElement('div');
+    layer.setAttribute('data-click-marker-layer', '');
+    layer.setAttribute('aria-hidden', 'true');
+    root.appendChild(layer);
+    return layer;
+  }
+
+  function isBlock(el) {
+    return !/^(inline|contents)/.test(getComputedStyle(el).display);
+  }
+  function blockOf(el) {
+    while (el && el !== d.body && el !== root && !isBlock(el)) el = el.parentElement;
+    return el;
+  }
+
+  // ブロック直下の文字（入れ子のブロックは除く）を表示上の行ごとにまとめる
+  function lines(block) {
+    var rects = [], r = d.createRange();
+    var w = d.createTreeWalker(block, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (t) {
+        if (!t.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        for (var p = t.parentElement; p && p !== block; p = p.parentElement) {
+          if (isBlock(p)) return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    for (var t; (t = w.nextNode());) {
+      r.selectNodeContents(t);
+      var cr = r.getClientRects();
+      for (var i = 0; i < cr.length; i++) if (cr[i].width > 0.5 && cr[i].height > 0.5) rects.push(cr[i]);
+    }
+    rects.sort(function (a, b) { return a.top - b.top || a.left - b.left; });
+    var ls = [];
+    rects.forEach(function (c) {
+      var cm = (c.top + c.bottom) / 2, hit = null;
+      for (var i = 0; i < ls.length; i++) {
+        var g = ls[i], gm = (g.top + g.bottom) / 2;
+        if ((cm >= g.top && cm <= g.bottom) || (gm >= c.top && gm <= c.bottom)) { hit = g; break; }
+      }
+      if (hit) {
+        hit.left = Math.min(hit.left, c.left); hit.right = Math.max(hit.right, c.right);
+        hit.top = Math.min(hit.top, c.top); hit.bottom = Math.max(hit.bottom, c.bottom);
+      } else {
+        ls.push({ left: c.left, right: c.right, top: c.top, bottom: c.bottom });
+      }
+    });
+    ls.sort(function (a, b) { return a.top - b.top; });
+    return ls;
+  }
+
+  // 中スクロールの枠外へ出た行はマーカーを隠す（枠をはみ出して塗らない）
+  function clipped(block, L) {
+    for (var p = block; p && p !== d.body && p !== root; p = p.parentElement) {
+      var cs = getComputedStyle(p);
+      if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
+      var r = p.getBoundingClientRect();
+      if (L.bottom <= r.top || L.top >= r.bottom || L.right <= r.left || L.left >= r.right) return true;
+    }
+    return false;
+  }
+
+  function place(mk, L) {
+    var s = mk.el.style, pad = 2;
+    s.visibility = clipped(mk.block, L) ? 'hidden' : '';
+    s.left = (L.left + scrollX - pad) + 'px';
+    s.top = (L.top + scrollY) + 'px';
+    s.width = (L.right - L.left + pad * 2) + 'px';
+    s.height = (L.bottom - L.top) + 'px';
+  }
+  function drop(mk) {
+    var el = mk.el;
+    el.classList.remove('on');
+    setTimeout(function () { el.remove(); }, 200);
+  }
+  function clearAll() { marks.forEach(drop); marks = []; }
+  function refresh() {
+    raf = 0;
+    marks = marks.filter(function (mk) {
+      if (!mk.block.isConnected) { mk.el.remove(); return false; }
+      var ls = lines(mk.block);
+      if (ls.length !== mk.n || !ls[mk.idx]) { mk.el.remove(); return false; }
+      place(mk, ls[mk.idx]);
+      return true;
+    });
+  }
+  function later() { if (marks.length && !raf) raf = requestAnimationFrame(refresh); }
+
+  d.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY }; }, true);
+
+  d.addEventListener('click', function (e) {
+    if (e.button !== 0 || e.detail > 1 || e.defaultPrevented) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (down && Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y) > 6) return; // ドラッグ
+    var sel = window.getSelection && getSelection();
+    if (sel && !sel.isCollapsed && String(sel).trim()) return; // 文字選択中
+    var t = e.target;
+    if (!(t instanceof Element) || t.closest(SKIP)) return;
+    for (var p = t; p && p !== root; p = p.parentElement) {
+      var cs = getComputedStyle(p);
+      if (cs.cursor === 'pointer') return; // 既存のクリック操作（H1ポップアップ等）を優先
+      if (cs.position === 'fixed' || cs.position === 'sticky') return; // 追従要素は対象外
+    }
+    // 表のセルは、セルの背景を薄い黄色に（再クリックで戻す）。文字の行マーカーは付けない
+    var cell = t.closest('td,th,[data-marker-cell]'); // v4：表のセルに加え、data-marker-cell を付けた小さなカードも同じ扱い
+    if (cell) {
+      ensureLayer();
+      if (cell.hasAttribute('data-cm-cell')) cell.removeAttribute('data-cm-cell');
+      else cell.setAttribute('data-cm-cell', '');
+      return;
+    }
+    var block = blockOf(t);
+    if (!block || block === d.body || block === root) return;
+    var ls = lines(block), idx = -1;
+    for (var i = 0; i < ls.length; i++) {
+      var L = ls[i];
+      if (e.clientY >= L.top - 1 && e.clientY <= L.bottom + 1 && e.clientX >= L.left - 6 && e.clientX <= L.right + 6) { idx = i; break; }
+    }
+    if (idx < 0) return; // 余白のクリック
+    for (var j = 0; j < marks.length; j++) {
+      if (marks[j].block === block && marks[j].idx === idx) { drop(marks[j]); marks.splice(j, 1); return; }
+    }
+    var el = d.createElement('i');
+    ensureLayer().appendChild(el);
+    var mk = { block: block, idx: idx, n: ls.length, el: el };
+    marks.push(mk);
+    place(mk, ls[idx]);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('on'); }); });
+  });
+
+  // 画面幅が変わると折り返しが変わるので消す。それ以外のずれは位置を引き直す
+  addEventListener('resize', function () {
+    if (innerWidth !== lastW) { lastW = innerWidth; clearAll(); } else later();
+  });
+  d.addEventListener('scroll', function (e) { if (e.target !== d) later(); }, true);
+  function watch() { if (window.ResizeObserver && d.body) new ResizeObserver(later).observe(d.body); }
+  if (d.body) watch(); else d.addEventListener('DOMContentLoaded', watch);
+})();
+</script>
+<script data-header-autohide>
+/* ヘッダーの自動表示・非表示 v1（全HTML標準・正本 ~/.claude/header-autohide.js）
+   2026-10-25 本人指示「ヘッダは下にスクロールしたら消えて上で表示。LPやページは全て標準で」
+   仕様の元：~/.claude/skills/lp-production-mode/references/header-autohide.md（2026-09-25）
+   OEMページでは下へ8pxで隠し、上へ16pxで0.64秒かけて出す。上端から120px以内・ヘッダー内にフォーカス・メニューを開いている間は出したまま。
+   対象：[data-autohide-header] → body直下の header → sticky/fixed で上端に付いている最初の header の順に探す。
+   止める：<meta name="header-autohide" content="off"> */
+(function () {
+  if (window.__headerAutohide) return;
+  window.__headerAutohide = 1;
+  var d = document;
+  var off = d.querySelector('meta[name="header-autohide"]');
+  if (off && off.getAttribute('content') === 'off') return;
+
+  function pinned(el) {
+    var cs = getComputedStyle(el);
+    return (cs.position === 'sticky' || cs.position === 'fixed') && parseFloat(cs.top || 0) <= 1;
+  }
+  function find() {
+    var el = d.querySelector('[data-autohide-header]');
+    if (el) return el;
+    var hs = d.querySelectorAll('header');
+    for (var i = 0; i < hs.length; i++) if (pinned(hs[i])) return hs[i];
+    return null;
+  }
+  function start() {
+    var hd = find();
+    if (!hd) return;
+    var st = d.createElement('style');
+    st.textContent =
+      '[data-hah]{transition:transform .64s cubic-bezier(.2,.7,.2,1)!important;will-change:transform}' +
+      '[data-hah].hah-hidden{transition-duration:.32s!important;transform:translateY(calc(-100% - var(--hah-gap,0px)))!important}' +
+      '@media (prefers-reduced-motion:reduce){[data-hah],[data-hah].hah-hidden{transition:none!important}}' +
+      '@media print{[data-hah].hah-hidden{transform:none!important}}';
+    d.head.appendChild(st);
+    hd.setAttribute('data-hah', '');
+    var gap = Math.max(0, hd.getBoundingClientRect().top);
+    if (gap) hd.style.setProperty('--hah-gap', gap + 'px');
+
+    var turn = window.scrollY, ticking = false, HIDE = 8, SHOW = 16, TOP = 120;
+    function keepShown() {
+      if (hd.contains(d.activeElement) && d.activeElement !== d.body) return true;
+      if (hd.querySelector('[aria-expanded="true"]')) return true;   /* メニューを開いている */
+      var b = getComputedStyle(d.body).overflow, h = getComputedStyle(d.documentElement).overflow;
+      return b === 'hidden' || h === 'hidden';                        /* モーダル等でスクロールを止めている */
+    }
+    function show(y) {
+      hd.classList.remove('hah-hidden');
+      turn = y;
+    }
+    function upd() {
+      var y = window.scrollY;
+      if (y <= TOP || keepShown()) {
+        show(y);
+      } else if (hd.classList.contains('hah-hidden')) {
+        turn = Math.max(turn, y);
+        if (turn - y >= SHOW) show(y);
+      } else {
+        turn = Math.min(turn, y);
+        if (y - turn >= HIDE) {
+          hd.classList.add('hah-hidden');
+          turn = y;
+        }
+      }
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(upd); }
+    }, { passive: true });
+    hd.addEventListener('focusin', function () { show(window.scrollY); });
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>
