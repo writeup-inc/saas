@@ -1393,7 +1393,7 @@ document.querySelectorAll('.fade').forEach(e=>io.observe(e));
 /* ヘッダーの自動表示・非表示 v1（全HTML標準・正本 ~/.claude/header-autohide.js）
    2026-10-25 本人指示「ヘッダは下にスクロールしたら消えて上で表示。LPやページは全て標準で」
    仕様の元：~/.claude/skills/lp-production-mode/references/header-autohide.md（2026-09-25）
-   OEMページでは下へ8pxで隠し、上へ48pxで0.64秒かけて出す。上端から120px以内・ヘッダー内にフォーカス・メニューを開いている間は出したまま。
+   OEMページでは下へ8pxで隠し、上へ250pxで0.64秒かけて出す。上端から120px以内・ヘッダー内にフォーカス・メニューを開いている間は出したまま。
    対象：[data-autohide-header] → body直下の header → sticky/fixed で上端に付いている最初の header の順に探す。
    止める：<meta name="header-autohide" content="off"> */
 (function () {
@@ -1428,7 +1428,7 @@ document.querySelectorAll('.fade').forEach(e=>io.observe(e));
     var gap = Math.max(0, hd.getBoundingClientRect().top);
     if (gap) hd.style.setProperty('--hah-gap', gap + 'px');
 
-    var turn = window.scrollY, ticking = false, HIDE = 8, SHOW = 48, TOP = 120;
+    var turn = window.scrollY, ticking = false, HIDE = 8, SHOW = 250, TOP = 120;
     function keepShown() {
       if (hd.contains(d.activeElement) && d.activeElement !== d.body) return true;
       if (hd.querySelector('[aria-expanded="true"]')) return true;   /* メニューを開いている */
